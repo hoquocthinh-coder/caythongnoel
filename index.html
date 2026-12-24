@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECON 2P03 essay practice</title>
+<meta name="claude:search" content="An essay practice app for a sports economics final exam. Pick a three-part question (recall, explain, discuss) from six course units, write answers against a timer, and get a 25-mark score with feedback and missing points. Looks like a sports federation scorecard with a sky-blue header band and an answer workspace.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fb,#0b1726);--card:light-dark(#ffffff,#12233a);--ink:light-dark(#10223a,#e8f0f8);--mut:light-dark(#4d6178,#9db0c6);--sky:#4fb3e8;--skyd:light-dark(#1b6fa3,#4fb3e8);--org:#ff7a1a;--line:light-dark(#d8e3ec,#22385a);--ok:light-dark(#1f8a4c,#4cd38a);--bad:light-dark(#c2410c,#ff9a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sky);color:#10223a;padding:22px 16px 20px}
+header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+header h1{font-size:clamp(28px,5vw,44px);font-weight:700}
+header p{margin:6px 0 0;max-width:60ch;font-size:15px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#10223a;color:#fff;border-radius:12px;padding:8px 14px;min-width:96px}
+.stat b{display:block;font:700 24px Outfit,sans-serif}
+.stat span{font-size:13px;opacity:.85}
+</style>
+<header><div class="in">
+<div><h1>ECON 2P03 essay practice</h1>
+<p>Chọn câu hỏi, viết trả lời 3 ý (Recall · Explain · Discuss) rồi bấm <b>Chấm điểm</b>. Thang 25 điểm, chấm theo khung của thầy.</p></div>
+<div class="stats"><div class="stat"><b id="sDone">0</b><span>câu đã chấm</span></div><div class="stat"><b id="sAvg">–</b><span>điểm TB /25</span></div><div class="stat"><b id="sBest">–</b><span>cao nhất</span></div></div>
+</div></header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:20px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;align-self:start}
+@media(min-width:861px){.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.side label{font-size:13px;color:var(--mut);font-weight:600}
+.side select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;margin:4px 0 12px}
+.ql{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ql button{width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);padding:8px 10px;display:flex;gap:10px;align-items:center;font-weight:500;line-height:1.3}
+.ql button[aria-current=true]{border-color:var(--skyd);background:light-dark(#e3f3fc,#173250)}
+.ql .n{font:700 14px Outfit,sans-serif;color:var(--skyd);flex:none;width:34px}
+.ql .sc{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--ok)}
+.ql small{display:block;color:var(--mut);font-size:12px}
+</style>
+<main>
+<aside class="side">
+<label for="unit">Lọc theo unit</label>
+<select id="unit"><option value="all">Tất cả (22 câu)</option><option value="1">Unit 1 · Introduction</option><option value="2">Unit 2 · Revenues &amp; Profits</option><option value="3">Unit 3 · Competitive Balance</option><option value="4">Unit 4 · Collective Bargaining</option><option value="5">Unit 5 · Valuing Players</option><option value="6">Unit 6 · Public Sector</option><option value="I">Tích hợp nhiều unit</option></select>
+<ul class="ql" id="ql"></ul>
+</aside>
+
+<style>
+.work{display:grid;gap:16px}
+.qhead{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:6px solid var(--skyd)}
+.qhead .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tag{font-size:13px;font-weight:600;color:var(--skyd)}
+.qhead h2{font-size:clamp(24px,3.4vw,34px);margin:6px 0 0}
+.timer{display:flex;gap:8px;align-items:center}
+.clock{font:700 26px Outfit,sans-serif;font-variant-numeric:tabular-nums;min-width:86px;text-align:right}
+.clock.warn{color:var(--org)}
+.ghost{background:transparent;border:1px solid var(--line)}
+.part{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.part .top{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.part h3{font-size:18px}
+.part .pts{font-size:13px;color:var(--mut);font-weight:600}
+.part p.q{margin:6px 0 10px;font-weight:500}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:12px;font-size:16px;line-height:1.55;resize:vertical}
+.part.c textarea{min-height:280px}
+.wc{font-size:13px;color:var(--mut);margin-top:4px;text-align:right}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.primary{background:var(--org);color:#10223a;font-size:17px;padding:0 24px}
+.primary:disabled{opacity:.55;cursor:wait}
+.note{font-size:13px;color:var(--mut)}
+</style>
+<section class="work">
+<div class="qhead">
+<div class="meta"><span class="tag" id="qTag"></span>
+<div class="timer"><span class="clock" id="clock">55:00</span><button class="ghost" id="tStart">Bắt đầu</button><button class="ghost" id="tReset" aria-label="Đặt lại đồng hồ">↺</button></div></div>
+<h2 id="qTitle"></h2>
+</div>
+<div id="parts"></div>
+<div class="actions"><button class="primary" id="grade">Chấm điểm</button><button class="ghost" id="showKey">Xem ý chính (đáp án gợi ý)</button><button class="ghost" id="clear">Xoá bài</button><span class="note" id="status"></span></div>
+
+<style>
+.result{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:none}
+.result.on{display:block}
+.total{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.big{font:700 56px Outfit,sans-serif;line-height:1;color:var(--skyd)}
+.big small{font-size:22px;color:var(--mut)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;flex:1;min-width:160px}
+.bar i{display:block;height:100%;background:var(--org)}
+.rp{border-top:1px solid var(--line);padding:12px 0}
+.rp h4{margin:0 0 4px;font:600 17px Outfit,sans-serif;display:flex;justify-content:space-between;gap:10px}
+.rp ul{margin:4px 0;padding-left:20px}
+.good li::marker{color:var(--ok)}.miss li::marker{color:var(--bad)}
+.lbl{font-size:13px;font-weight:700;margin-top:6px}
+.lbl.g{color:var(--ok)}.lbl.m{color:var(--bad)}
+.key{background:light-dark(#fff6ec,#2a2016);border-left:5px solid var(--org);border-radius:10px;padding:12px 14px;margin-top:8px}
+.key h4{margin:0 0 6px;font:600 16px Outfit,sans-serif}
+.key ul{margin:0;padding-left:20px}
+</style>
+<div class="result" id="result"></div>
+<div class="result" id="keybox"></div>
+</section>
+</main>
+
+<script>
+{
+const Q=[
+{id:1,u:"1",t:"Ticket prices",a:"Define a market period and explain what the supply curve of tickets looks like for a single game.",b:"Explain why ticket prices are determined by demand rather than by player salaries.",c:"Discuss why teams sometimes set ticket prices below the market-clearing level and what this means for fans, teams and the resale market.",
+k:{a:["Market period: supply cannot change (fixed stock/seats)","Supply of tickets is vertical at stadium capacity","Price therefore set only by demand"],b:["Capacity fixed → demand shifts change price, not quantity","Causation: fan demand → ticket prices → revenue → salaries","Salaries are a cost; they do not shift vertical supply","Example: winning, market size, new stadium raise demand"],c:["Reasons: fan loyalty/goodwill; keep governments/voters happy (stadium deals)","Price below P* → excess demand → sell-outs","Secondary (resale) market and scalpers capture the gap","Teams may profit on concessions, parking, merch instead","Evaluation: efficient vs inefficient vs exploitive views","Super Bowl resale factors (small stadium, warm city, close spread)"]}},
+{id:2,u:"1",t:"Demand and the sports industry",a:"Distinguish a change in demand from a change in quantity demanded, and list the main demand shifters.",b:"Explain how winning, market size and expectations affect demand for a team's tickets and merchandise.",c:"Discuss why understanding demand is essential for team owners making pricing and investment decisions.",
+k:{a:["Change in Qd = movement along the curve from own price","Change in demand = shift from a non-price factor","Shifters: income, tastes, substitutes, complements, number of buyers, expectations"],b:["Winning raises tastes/demand (bandwagon), also next season's expectations","Bigger market (population, income) shifts demand right","Expectations: buyers expecting higher prices buy now (memorabilia)"],c:["With fixed capacity demand sets ticket prices","Pricing: MR = MC, elasticity, price discrimination","Investment: payroll/wins → revenue; stadium decisions","Demand drives MRP and salaries (link Units 4–5)","Market size explains revenue gaps and balance issues (Unit 3)"]}},
+{id:3,u:"2",t:"Market power",a:"List the conditions of perfect competition, and define market power and price markup.",b:"Explain why sports teams are price-setters, using the example of stadium concessions.",c:"Discuss why market power is an important concept in professional sports, with reference to fans, players and cities.",
+k:{a:["Many small buyers/sellers; homogeneous good; perfect information; free entry/exit; no transaction costs","Market power: ability to set P > MC (downward-sloping demand)","Markup = P − MC"],b:["Product differentiation; one team per city; league controls entry","To sell more must cut price on all units → MR < P","Captive audience: stadium beer priced far above a bar ('Beer Here')"],c:["Fans: higher prices, price discrimination","Cartel: TV deals, mergers, expansion fees","Players: monopsony buyer → pay below MRP","Cities: scarce teams → relocation threats → subsidies (rent seeking)","Evaluation: some collusion helps small markets; Europe contrast"]}},
+{id:4,u:"2",t:"Leagues as cartels",a:"Define collusion, cartel, monopoly rent and rent seeking.",b:"Explain the 'competitive' and 'anti-competitive' benefits owners gain from acting together.",c:"Discuss whether the North American cartel model or the European promotion/relegation model better serves fans and players.",
+k:{a:["Collusion: rivals coordinating to raise prices","Cartel: firms acting as one monopoly","Monopoly rent: profit above competitive level","Rent seeking: raising profit without producing more"],b:["Competitive: revenue sharing, salary cap, draft help small markets","Anti-competitive: joint national TV deals (NFL $100B), restrict entry, monopoly rent","Mergers removed rival leagues (AFL 1970, WHA 1979, ABA 1976)"],c:["Cartel pros: stability, protects small/big teams, player development","Cartel cons: no pressure on bad teams; rents taken from players and cities","Europe pros: strong incentives to invest, varied opponents, rare relocation","Europe cons: players as commodities, volatile income, over/under-investment, parachute payments","Balanced conclusion with criteria (fans vs players)"]}},
+{id:5,u:"2",t:"Price discrimination",a:"Define the three types of price discrimination and the conditions required.",b:"Explain how teams use price discrimination for tickets, season passes and memberships.",c:"Discuss why price discrimination matters for teams' revenues and whether it is good or bad for fans.",
+k:{a:["3rd degree: different prices by group","2nd degree: lower price for larger quantity","Two-part tariff: fee for the right to buy + price","Conditions: pricing power, segmentation, no resale"],b:["Student/senior/child prices (3rd)","Season tickets, packs (2nd)","Seat licences / memberships (two-part)","Less elastic groups pay more"],c:["Captures more willingness to pay from fixed seats","MC of a seat ≈ 0 so extra revenue ≈ profit","Some fans gain (lower prices for elastic groups)","Others pay more; fairness concerns; resale undermines it","Only possible because teams have market power"]}},
+{id:6,u:"3",t:"Competitive balance",a:"Define competitive balance, the uncertainty of outcome hypothesis and the Noll–Scully ratio.",b:"Explain why leagues claim they need special rules to protect balance.",c:"Discuss whether drafts, revenue sharing and salary caps actually improve competitive balance, with reference to the invariance principle.",
+k:{a:["Balance: distribution of wins consistent with league-wide profit max (not equal records)","Uncertainty of outcome: fans prefer unpredictable games","Noll–Scully = actual SD of wins ÷ ideal SD (avg wins/√games); 1 = balanced"],b:["Big markets earn more and would buy all the talent","Fans leave if results are predictable","Justifies draft, reserve clause, caps, sharing"],c:["Draft and lotteries; tanking","Revenue sharing by league","Hard/soft caps, luxury tax","Invariance (Rottenberg): talent goes where most valuable; rules move money","Evidence: NBA cap did not improve balance; free agency didn't hurt it","Rules mainly transfer income from players to owners"]}},
+{id:7,u:"3",t:"The draft",a:"Define the reverse-order draft, tanking and the draft lottery.",b:"Explain why leagues introduced lotteries and how they differ across the NBA, NHL and MLB.",c:"Discuss whether the player draft benefits weak teams, owners or players the most.",
+k:{a:["Reverse order: worst teams pick first (NFL 1936)","Tanking: losing on purpose for a better pick","Lottery: random draw for top picks"],b:["Lotteries reduce incentive to tank","NBA 2019: worst three 14%, top 4 drawn","NHL 2022: two draws, max +10 spots","MLB 2023: 18 teams, top 6"],c:["Weak teams get top prospects (balance claim)","Owners: drafted players can only negotiate with one team → monopsony → pay below MRP","Pick value = expected revenue increase − salary","Players lose bargaining power (rookie scales)","Lottery weakens the balancing effect"]}},
+{id:8,u:"3",t:"Payroll limits",a:"Define hard cap, soft cap, salary floor and luxury tax.",b:"Explain how the NFL, NBA, NHL and MLB differ in the way they limit payrolls.",c:"Discuss who really benefits from payroll limits: small-market teams, owners or players.",
+k:{a:["Hard cap: strict limit","Soft cap: limit with exceptions","Floor: minimum payroll","Luxury tax: tax on payroll above a threshold"],b:["NFL hard cap ($279.2M), floor, rollover","NHL midpoint ±15% ($95.5M/$70.6M)","NBA soft cap + tax + aprons","MLB no cap; luxury tax $241M, 20/30/50%"],c:["Claimed: equalize spending, help small markets","Caps fix players' share of revenue (~48–51%)","Act like collective monopsony; pay ≠ MRP","Invariance: little effect on balance","Owners main winners; floors help some players"]}},
+{id:9,u:"4",t:"Monopsony",a:"Define MRP, derived demand and monopsony.",b:"Explain how the reserve clause and the draft give teams monopsony power, and why this lowers salaries.",c:"Discuss why monopsony is an important concept for understanding player salaries in professional sports.",
+k:{a:["MRP = MR × MP; labour demand","Derived demand: teams want players because fans want games","Monopsony: one buyer of labour"],b:["Reserve clause/draft → player can deal with only one team","MCL above supply → hire where MRP = MCL","Pay wM from supply curve: wM < w* = MRP, fewer hired"],c:["Explains underpayment (exploitation)","History: free agency raised pay toward MRP","Unions counter monopsony (bilateral monopoly)","RFA/compensation/caps restore owner power","Measurement (Scully) shows reserved players underpaid"]}},
+{id:10,u:"4",t:"Free agency",a:"Define the reserve clause, the Rozelle Rule, restricted free agency and unrestricted free agency.",b:"Explain how the reserve clause ended in MLB, the NHL and the NBA.",c:"Discuss how changes from the reserve system to free agency affected the balance of power between players and owners.",
+k:{a:["Reserve clause: team can renew contract forever","Rozelle Rule: commissioner set compensation (1963–76)","RFA: old team can match offers","UFA: sign with any team"],b:["MLB 1975: arbitrator ruled one-year renewal only → free agency after 6 years","NHL 1975: one-year option after WHA lawsuit","NBA 1976: NBPA antitrust settlement, no compensation (ABA competition)"],c:["More buyers → wages toward MRP","Owners responded: compensation, RFA, caps, lockouts","Bargaining power shifted to players (Development era) then partly back (caps)","Players' share settled near 50% of revenue"]}},
+{id:11,u:"4",t:"Players' associations",a:"Define a players' association, a CBA, a strike and a lockout.",b:"Explain the differences between NHL discretionary and MLB final-offer salary arbitration.",c:"Discuss why players' associations are important, and why some (MLBPA) have been more successful than others (NFLPA).",
+k:{a:["Union bargaining collectively for all players","CBA: league-wide labour contract","Strike: players stop; lockout: owners stop"],b:["NHL (1969): arbitrator chooses any value → players ask above MRP","MLB (1973): must pick one offer → players ask ≤ MRP","E(salary) = p·PO + (1−p)·TO"],c:["Counter monopsony; bilateral monopoly","Won pensions, minimums, arbitration, free agency","MLBPA blocked cap; NFLPA strikes failed, decertified 1989","Reasons: career length, roster size (26 vs 53), culture"]}},
+{id:12,u:"4",t:"Labour history",a:"Name the five eras of sports labour relations.",b:"Explain why owners introduced salary caps after free agency began.",c:"Discuss the causes and consequences of major work stoppages, such as the 1994-95 MLB strike and the 2004-05 NHL lockout.",
+k:{a:["Pre-Union 1880–1953","Unionization 1954–68","Development 1968–88","Redevelopment 1988–2005","Modern 2005–"],b:["Free agency pushed salaries toward MRP","Caps limit total spending, fix players' share","NBA 1983, NFL 1993, NHL 2005"],c:["MLB 1994-95: over a proposed cap; 938 games, no World Series; result luxury tax, revenue sharing","NHL 2004-05: 76% of revenue on pay, losses; season cancelled; hard cap 54%, 24% cut, UFA at 27","No lasting damage to fan interest","Shows bargaining power and bilateral monopoly"]}},
+{id:13,u:"5",t:"Measuring productivity",a:"Define OBP, SLG, OPS, WAR, plus-minus, Corsi and PDO.",b:"Explain why measuring a player's contribution is harder in hockey than in baseball.",c:"Discuss why accurate measures of player productivity are important for teams and players.",
+k:{a:["OBP: reaching base","SLG: total bases per at bat","OPS = OBP + SLG","WAR: wins over replacement","Plus-minus: goals for − against on ice","Corsi: share of shot attempts","PDO: shooting% + save% (luck)"],b:["Baseball: isolated one-on-one events","Hockey: complex invasion sport, coordinated play","Judge indirectly via team results on ice"],c:["Needed to estimate MP → MRP","Detect under/overpayment","Arbitration, contracts (Joint WAR in 2022 CBA)","Good stat explains outcomes and reflects skill not luck"]}},
+{id:14,u:"5",t:"Scully and player value",a:"Describe the three steps of Scully's method.",b:"Explain why players may be paid below MRP even with free agency.",c:"Discuss the strengths and weaknesses of Scully's method compared with Krautmann's approach.",
+k:{a:["Value of a win from revenue regression","Wins produced from player stats regression","Player's wins × value of a win = MRP"],b:["Monopsony power remains","Risk aversion: pay below expected MRP"],c:["Scully strength: direct MRP estimate","Weakness: fixed TV revenue, capped revenue shares → mixed results","Krautmann: free-agent pay as market value","Weakness: assumes FA market efficient"]}},
+{id:15,u:"5",t:"Inequality",a:"Define quintiles, the Lorenz curve, the Gini coefficient and star power.",b:"Explain how individual sports (tennis, golf, F1, NASCAR) pay athletes differently from team sports.",c:"Discuss why star players earn a disproportionate share of salaries.",
+k:{a:["Quintiles: 20% groups","Lorenz: cumulative % people vs income","Gini = A/(A+B), 0 to 1","Star power: higher MR + bargaining power"],b:["Prize money: E = Σ P(place) × prize","Tennis rankings; golf purses","F1 teams ~45%, cost cap, drivers exempt","NASCAR charters, TV split"],c:["Higher MP × higher MR","More bargaining power","Free agency lets stars capture MRP","Top 20% earn most; high Gini","Caps/max salaries limit stars"]}},
+{id:16,u:"6",t:"Gambling",a:"Define fair and unfair gambles, implied probability and overround.",b:"Explain why every bet with a bookmaker is unfair, and who still chooses to bet.",c:"Discuss the economic and integrity issues created by the growth of legal sports betting in Canada and the US.",
+k:{a:["Fair: EV = 0; unfair: EV < 0","Implied probability: probability at which the bet would be fair","Overround: implied probabilities sum > 100%"],b:["Bookmaker's cut (3–10%) → payout < deposits","Risk lovers accept unfair gambles","Squares, whales; sharps limited/banned"],c:["Legalization: Canada 2021, US 2018","League revenue from sponsorship","Match fixing → EV > 0; spreads ease fixing, parlays hinder","Advertising and addiction concerns"]}},
+{id:17,u:"6",t:"Stadium subsidies",a:"Define economic impact, substitution, crowding out and leakage.",b:"Explain why industry impact studies overstate the benefits of new stadiums.",c:"Discuss why cities continue to subsidize stadiums despite the economic evidence.",
+k:{a:["Economic impact: change in local income/jobs","Substitution: money would be spent locally anyway","Crowding out: displaces other activity","Leakage: money leaves the city"],b:["Fans × spending × multiplier","Ignore substitution, crowding out, leakage","Multiplier needs idle resources","Ex post ≈ 0"],c:["Leagues restrict teams → relocation threats (rent seeking)","Civic pride, consumption value","Examples: Coyotes, A's to Las Vegas, new venues","Trend: 100% subsidy era over"]}},
+{id:18,u:"6",t:"Mega-events",a:"Define ex ante and ex post studies and cost overruns.",b:"Explain why LA 1984 succeeded financially while Montreal 1976 failed.",c:"Discuss whether hosting mega-events such as the Olympics or FIFA 2026 is a good use of public money.",
+k:{a:["Ex ante: forecast before","Ex post: measured after","Cost overrun: actual > budget (Olympics avg +176%)"],b:["LA: only bidder, existing venues → $250M profit","Montreal: new venues, failed roof, C$120M → C$1.3B, debt paid 2006"],c:["Overstated forecasts; ex post little impact","FIFA keeps revenue (Brazil 2014)","FIFA 2026: C$1.08B vs C$3.8B forecast","Value from long-term public assets and civic pride","Fewer bidders today"]}},
+{id:19,u:"I",t:"Monopsony across units",a:"Define monopsony and MRP.",b:"Explain how the draft, the reserve clause and restricted free agency create monopsony power.",c:"Discuss why monopsony matters for players, and what players' associations and salary caps do about it.",
+k:{a:["Monopsony: one buyer","MRP = MR × MP"],b:["Draft: one team holds rights","Reserve clause: perpetual renewal","RFA: matching deters bids"],c:["Pay below MRP (underpayment)","Unions: bilateral monopoly, arbitration, free agency","Caps fix share, act as collective monopsony","Measurement via Scully (Unit 5)"]}},
+{id:20,u:"I",t:"Restricting the number of teams",a:"Define cartel, expansion fee and rent seeking.",b:"Explain why leagues keep the number of franchises below what cities demand.",c:"Discuss how franchise scarcity affects fans, players and taxpayers.",
+k:{a:["Cartel","Expansion fee","Rent seeking"],b:["Protect local monopolies and shared revenue","Expansion fees capture rents","Empty big markets make threats credible"],c:["Fans: higher prices","Players: fewer employers (monopsony)","Taxpayers: subsidies under relocation threats","Balance: expansion dilutes talent initially"]}},
+{id:21,u:"I",t:"Uncertainty",a:"Define expected value and risk aversion.",b:"Explain how uncertainty affects betting, salary arbitration and draft pick values.",c:"Discuss why uncertainty is an important concept in the economics of professional sports.",
+k:{a:["EV = Σ P × value","Risk aversion: prefers certain outcome"],b:["Betting EV < 0","Arbitration E(salary)","Pick value = expected revenue − salary"],c:["Uncertainty of outcome drives demand (Unit 3)","Risk-averse teams pay below expected MRP","Individual sports expected earnings","Integrity: fixing removes uncertainty"]}},
+{id:22,u:"I",t:"Revenue and salaries",a:"Define marginal revenue and revenue sharing.",b:"Explain how national TV deals and revenue sharing affect what teams can pay players.",c:"Discuss why changes in league revenue matter for player salaries and competitive balance.",
+k:{a:["MR: extra revenue from one more unit","Revenue sharing: pooling/redistributing"],b:["TV deals raise revenue → MRP and caps rise","Fixed TV money not tied to wins","Sharing lowers incentive to win (invariance)"],c:["Caps tied to revenue → salaries rise with revenue","Players' share ~50%","Balance: sharing claimed to help; invariance says little","Scully weaker when revenue fixed"]}}
+];
+const UN={"1":"Unit 1 · Introduction","2":"Unit 2 · Revenues & Profits","3":"Unit 3 · Competitive Balance","4":"Unit 4 · Collective Bargaining","5":"Unit 5 · Valuing Players","6":"Unit 6 · Public Sector","I":"Tích hợp nhiều unit"};
+const MK={a:5,b:8,c:12};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cur=store.get("e2p03_cur",1), scores=store.get("e2p03_scores",{});
+let sample=null;
+
+function stats(){const v=Object.values(scores).map(s=>s.total);$("sDone").textContent=v.length;$("sAvg").textContent=v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"–";$("sBest").textContent=v.length?Math.max(...v):"–"}
+function list(){const f=$("unit").value;$("ql").innerHTML=Q.filter(q=>f==="all"||q.u===f).map(q=>`<li><button data-id="${q.id}" aria-current="${q.id===cur}"><span class="n">Q${q.id}</span><span>${esc(q.t)}<small>${esc(UN[q.u])}</small></span>${scores[q.id]?`<span class="sc">${scores[q.id].total}/25</span>`:""}</button></li>`).join("")}
+function show(){const q=Q.find(x=>x.id===cur);$("qTag").textContent=`Q${q.id} · ${UN[q.u]}`;$("qTitle").textContent=q.t;
+ const d=store.get("e2p03_d"+q.id,{a:"",b:"",c:""});
+ $("parts").innerHTML=["a","b","c"].map(p=>`<div class="part ${p}"><div class="top"><h3>(${p}) ${{a:"Recall",b:"Explain",c:"Discuss"}[p]}</h3><span class="pts">${MK[p]} điểm</span></div><p class="q">${esc(q[p])}</p><textarea id="t${p}" aria-label="Trả lời ý ${p}" placeholder="Viết câu trả lời bằng tiếng Anh…"></textarea><div class="wc" id="w${p}"></div></div>`).join("");
+ ["a","b","c"].forEach(p=>{const t=$("t"+p);t.value=d[p]||"";wc(p);t.addEventListener("input",()=>{wc(p);save()})});
+ $("result").className="result";$("keybox").className="result";$("status").textContent="";
+ if(scores[q.id])render(scores[q.id]);list();store.set("e2p03_cur",cur)}
+function wc(p){const n=$("t"+p).value.trim().split(/\s+/).filter(Boolean).length;$("w"+p).textContent=n+" từ"}
+function save(){store.set("e2p03_d"+cur,{a:$("ta").value,b:$("tb").value,c:$("tc").value})}
+
+function render(r){const q=Q.find(x=>x.id===cur);const box=$("result");box.className="result on";
+ const part=(p,lab)=>{const x=r.parts?.[p]||{};return `<div class="rp"><h4><span>(${p}) ${lab}</span><span>${Number(x.score)||0}/${MK[p]}</span></h4>${x.feedback?`<p>${esc(x.feedback)}</p>`:""}${(x.good||[]).length?`<div class="lbl g">Đã có</div><ul class="good">${x.good.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}${(x.missing||[]).length?`<div class="lbl m">Còn thiếu</div><ul class="miss">${x.missing.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}</div>`};
+ box.innerHTML=`<div class="total"><div class="big">${r.total}<small>/25</small></div><div class="bar"><i style="width:${r.total/25*100}%"></i></div></div>${r.overall?`<p><b>Nhận xét chung:</b> ${esc(r.overall)}</p>`:""}${part("a","Recall")}${part("b","Explain")}${part("c","Discuss")}${r.tip?`<div class="key"><h4>Cách nâng điểm</h4><p style="margin:0">${esc(r.tip)}</p></div>`:""}`}
+
+function key(){const q=Q.find(x=>x.id===cur);const b=$("keybox");if(b.classList.contains("on")){b.className="result";return}
+ b.className="result on";b.innerHTML=`<h3>Ý chính cần có · Q${q.id}</h3>`+["a","b","c"].map(p=>`<div class="key"><h4>(${p}) ${{a:"Recall",b:"Explain",c:"Discuss"}[p]}</h4><ul>${q.k[p].map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`).join("")}
+
+async function grade(){const q=Q.find(x=>x.id===cur);const ans={a:$("ta").value.trim(),b:$("tb").value.trim(),c:$("tc").value.trim()};
+ if(!ans.a&&!ans.b&&!ans.c){$("status").textContent="Hãy viết câu trả lời trước.";return}
+ if(!sample){$("status").textContent="Chưa kết nối được Claude để chấm. Bạn có thể bấm “Xem ý chính” để tự chấm.";return}
+ const btn=$("grade");btn.disabled=true;$("status").textContent="Đang chấm…";
+ const prompt=`You are the grader for ECON 2P03 (Economics of Professional Sports, Brock University, Dr. Mang). Grade a student's closed-book final-exam answer to one 25-mark question with three parts: (a) Recall ${MK.a} marks, (b) Explain ${MK.b} marks, (c) Discuss ${MK.c} marks.
+Marking framework from the instructor: define the concept, explain how it is measured/works, state the main point clearly, and for "Discuss" cover multiple aspects from several course units (not just one), with examples and evaluation. No calculations or diagrams are required. Award marks for correct, specific points; do not penalize grammar or spelling; accept equivalent wording; do not reward vague or incorrect claims; be fair but strict like a university exam.
+Question: ${q.t}
+(a) ${q.a}
+(b) ${q.b}
+(c) ${q.c}
+Key points expected (guide, not exhaustive; other correct course-relevant points also earn marks):
+(a) ${q.k.a.join("; ")}
+(b) ${q.k.b.join("; ")}
+(c) ${q.k.c.join("; ")}
+Student answer:
+(a) ${ans.a||"[blank]"}
+(b) ${ans.b||"[blank]"}
+(c) ${ans.c||"[blank]"}
+Write all feedback text in Vietnamese (keep economics terms in English). Return only JSON: {"parts":{"a":{"score":int,"feedback":string,"good":[string],"missing":[string]},"b":{...},"c":{...}},"total":int,"overall":string,"tip":string}. Scores must not exceed the part maximum; total = sum. Keep each list to at most 5 short items.`;
+ try{const r=await sample.json(prompt,{modelTier:"default"});
+  const clamp=(v,m)=>Math.max(0,Math.min(m,Math.round(Number(v)||0)));
+  ["a","b","c"].forEach(p=>{r.parts=r.parts||{};r.parts[p]=r.parts[p]||{};r.parts[p].score=clamp(r.parts[p].score,MK[p]);r.parts[p].good=Array.isArray(r.parts[p].good)?r.parts[p].good:[];r.parts[p].missing=Array.isArray(r.parts[p].missing)?r.parts[p].missing:[]});
+  r.total=r.parts.a.score+r.parts.b.score+r.parts.c.score;
+  scores[q.id]=r;store.set("e2p03_scores",scores);render(r);stats();list();$("status").textContent="";
+  $("result").scrollIntoView({behavior:"smooth",block:"start"})}
+ catch(e){$("status").textContent=e&&e.code==="rate_limited"?"Đang bị giới hạn lượt, thử lại sau ít phút.":e&&e.code==="not_granted"?"Chưa cho phép Claude chấm. Hãy dùng “Xem ý chính” để tự chấm.":"Chấm chưa thành công, thử lại."}
+ finally{btn.disabled=false}}
+
+// timer
+let left=55*60,tick=null;
+function draw(){const m=Math.floor(left/60),s=left%60;const c=$("clock");c.textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;c.classList.toggle("warn",left<=300)}
+$("tStart").addEventListener("click",()=>{if(tick){clearInterval(tick);tick=null;$("tStart").textContent="Tiếp tục"}else{tick=setInterval(()=>{if(left>0){left--;draw()}else{clearInterval(tick);tick=null;$("tStart").textContent="Hết giờ"}},1000);$("tStart").textContent="Tạm dừng"}});
+$("tReset").addEventListener("click",()=>{clearInterval(tick);tick=null;left=55*60;draw();$("tStart").textContent="Bắt đầu"});
+
+$("unit").addEventListener("change",list);
+$("ql").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;cur=+b.dataset.id;show();window.scrollTo({top:0,behavior:"smooth"})});
+$("grade").addEventListener("click",grade);
+$("showKey").addEventListener("click",key);
+$("clear").addEventListener("click",()=>{["a","b","c"].forEach(p=>{$("t"+p).value="";wc(p)});save();delete scores[cur];store.set("e2p03_scores",scores);$("result").className="result";stats();list()});
+
+stats();show();draw();
+if(window.claude&&window.claude.use){window.claude.use("sample").then(s=>{sample=s;if(!s)$("status").textContent="Chế độ tự chấm: bấm “Xem ý chính” để so sánh."}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
